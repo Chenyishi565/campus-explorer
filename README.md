@@ -1,14 +1,14 @@
-# CampusExplorer V3.0
+# CampusExplorer V4.0
 
 **Discover places. Plan trips. Share experiences.**
 
-CampusExplorer is a multilingual travel discovery and planning prototype designed for students, visitors and local businesses, with a focus on Muak Lek and other destinations in Thailand. It is an individual semester-end project for **Introduction to Systems Analysis and Design** at Asia-Pacific International University.
+CampusExplorer is a multilingual travel discovery and planning prototype designed for tourists, anonymous guests and local businesses, with selectable exploration areas. It is an individual semester-end project for **Introduction to Systems Analysis and Design** at Asia-Pacific International University.
 
 > **Project status:** Interactive client-side prototype, not a production travel or booking service. Sample listings, ratings and coordinates are illustrative. Verify actual locations, opening hours, prices and travel conditions before visiting.
 
 ## Problem definition
 
-Students and visitors may need to consult separate services to find places, compare budgets, organize activities and share experiences. CampusExplorer proposes a single interface that connects these tasks while allowing users to browse in English, Simplified Chinese or Thai.
+Tourists may need to consult separate services to find places, compare budgets, organize activities and share experiences. CampusExplorer proposes a single interface that connects these tasks while allowing users to browse in English, Simplified Chinese or Thai.
 
 ## Objectives and scope
 
@@ -40,7 +40,7 @@ Students and visitors may need to consult separate services to find places, comp
 | Actor | Main use cases |
 | --- | --- |
 | Guest | Browse guides and listings, search, explore maps, maintain a local guest workspace |
-| Registered traveler (demo) | Manage trips and favorites, rate places, publish posts and comment |
+| Registered tourist (demo) | Manage trips and favorites, rate places, publish posts and comment |
 | Business owner (demo) | Create and update owned listings and participate in the community |
 | Administrator (future) | Verify businesses, moderate content and manage platform access; not implemented |
 
@@ -118,7 +118,7 @@ Open <http://localhost:8000> in your browser. No npm dependencies or database se
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | Complete CampusExplorer V3.0 prototype (original V3 HTML content) |
+| `index.html` | Complete CampusExplorer V4.0 prototype (V4 tourist and region update) |
 | `README.md` | Project overview, setup and design summary |
 | `docs/uml/` | Four UML design diagrams |
 | `docs/CampusExplorer_Final_Presentation.pptx` | English final presentation |
@@ -142,3 +142,11 @@ A production version could introduce a Laravel API, Vue frontend and PostgreSQL 
 ## Attribution
 
 CampusExplorer is an independent educational project. It is not affiliated with Lonely Planet, Google Maps or the referenced mapping services. The prototype uses Leaflet, OpenStreetMap map data and remote Unsplash imagery; respective third-party terms and attributions apply. No open-source license is asserted for the project itself.
+
+## V4 tourist and region update
+- Registered tourist (`tourist`) replaces the legacy `student` role; existing stored student records migrate on load. The legacy demo login key is retained to preserve data and displayed as Tourist Alex.
+- Tourist home address is optional, editable and local to the browser. It is independent of the selected exploration area and GPS.
+- Seven Thai preset areas offer local directory filtering, guide highlights, food-search ideas and explicit optional OpenStreetMap queries. Custom city/country text supports external map searches, not automatic global coverage.
+- Region selection is saved per local workspace, including anonymous guests. Changing area does not change trips, ratings or favorites.
+- External map results are not verified businesses, and are not covered by local price/rating filters. They can be added as itinerary text.
+- [Product requirements](PRD.md) and [logical data model](ERD.md). Existing V3 UML and presentation files are historical design materials and should be revised before describing V4.
