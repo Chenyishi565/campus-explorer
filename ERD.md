@@ -119,3 +119,19 @@ erDiagram
 | RATING, POST, COMMENT, POST_LIKE | Place ratings, posts, nested comments and account likes |
 
 The selected exploration area does not own or restrict user trips or favorites. Guests may have a workspace without a user. Live OpenStreetMap results are transient and not stored as verified places. User-generated itinerary stop names need not correspond to directory records. The proposed future database must enforce foreign keys, uniqueness, roles, resource ownership, and transactions on the server.
+
+
+## V4.1 transient discovery data (not persisted in existing account tables)
+```mermaid
+erDiagram
+  DESTINATION_QUERY ||--o{ DIRECTORY_PLACE : returns
+  DESTINATION_QUERY ||--o| CACHE_ENTRY : cached_by
+  DIRECTORY_PLACE ||--o{ AI_SELECTION : referenced_by
+  DIRECTORY_PLACE ||--o{ TRIP_STOP : optionally_copied_to
+  DESTINATION_QUERY { string area string category }
+  DIRECTORY_PLACE { string osm_id string name float lat float lng string kind string address }
+  CACHE_ENTRY { string query_key datetime expires_at }
+  AI_SELECTION { string osm_id }
+  TRIP_STOP { string name }
+```
+Directory entries are external OSM records, not new local business accounts. Browser cache is separate from the existing workspace. AI selections reference candidate IDs and never create business records. Existing account/favorites/trip schema is unchanged.

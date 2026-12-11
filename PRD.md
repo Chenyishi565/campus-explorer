@@ -177,3 +177,12 @@ Before a classroom demo: execute FR-01–06, verify EN/ZH/TH, run mobile layout 
 
 ### V4 test boundary
 17 isolated Chromium checks passed, including tourist role/display, personal address, Bangkok food and guide filtering, guest/account isolation, custom-country search, Chinese/Thai and mocked map lookup. Actual external services, real browser persistence and production security were not verified. Existing V3 diagrams and slides are historical baseline documents, not updated V4 models.
+
+
+## V4.1 global discovery requirements (supersedes earlier map-only limitations)
+- One renderer; MapLibre basemap with labelled schematic fallback, location markers and list from the same transient OSM result set. Local demo pins remain distinct.
+- Preset and custom city selection, optional server-backed address geocoding, category filtering and automatic online lookup; query coordinates may be approximate. No personal home address is submitted automatically.
+- Provider calls have timeout, cancellation/stale-result guards, throttling, bounded queries, TTL cache, empty/error states and retry.
+- Gemini optional backend returns allowlisted place IDs only. Unknown ratings, hours, prices and availability remain unknown. Missing AI configuration falls back to non-AI suggestions.
+- Preserve existing browser accounts, language, favorites, local listings and trip planner. Online entries can be added as named itinerary stops; no synthetic ratings. Static deployment supports city/coordinate lookup; full street geocoding requires provider key and Node deployment.
+- Acceptance: automated fixture tests and manual live browser checklist in docs/global-map-v41.md; external availability not guaranteed.

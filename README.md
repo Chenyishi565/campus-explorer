@@ -150,3 +150,12 @@ CampusExplorer is an independent educational project. It is not affiliated with 
 - Region selection is saved per local workspace, including anonymous guests. Changing area does not change trips, ratings or favorites.
 - External map results are not verified businesses, and are not covered by local price/rating filters. They can be added as itinerary text.
 - [Product requirements](PRD.md) and [logical data model](ERD.md). Existing V3 UML and presentation files are historical design materials and should be revised before describing V4.
+
+
+## V4.1 Global travel map
+The map uses MapLibre + OpenFreeMap Liberty and displays OSM directory entries independently of locally saved business listings. Select Bangkok, Muak Lek, Pattaya, Tokyo, Beijing, Singapore or a custom city (city, country or coordinates). The static site uses Open-Meteo geocoding and public Overpass; results depend on coverage and provider availability. No rating, hours or prices are inferred. Private home addresses remain local; do not submit private addresses as exploration queries. Public providers are best effort, not production SLAs.
+
+### Optional server deployment
+Node 22+: `node server.js` (default port 8080). Configure `GEOAPIFY_API_KEY` for street/address geocoding, `GEMINI_API_KEY` for AI candidate selection, optionally `GEMINI_MODEL`, `OVERPASS_URL`, `PORT`. Use host environment secrets, never put keys in HTML or global-map-config.js. Static GitHub Pages does not run Node; AI falls back to clearly labelled directory suggestions. For production use a contracted directory provider, authentication/quota protection, and a dedicated rate-limit store. Attribution: OpenFreeMap map style and OpenStreetMap contributors; geocoding by Open-Meteo/GeoNames or Geoapify. Review provider terms before public deployment.
+
+Tests: `node --test tests/*.test.js` and `node tests/check-html.cjs`. See docs/global-map-v41.md for architecture, limitations and live verification checklist.
